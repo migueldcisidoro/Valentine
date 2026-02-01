@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Para a minha xoné ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+        }
+
+        #container {
+            margin-top: 50px;
+        }
+
+        .gif {
+            width: 200px;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        #buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yes {
+            background-color: #ff4da6;
+            color: white;
+        }
+
+        #no {
+            background-color: #999;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Olá minha xoné ❤️</h1>
+    <p>Antes de te perguntar uma coisa importante… tens de responder a umas perguntinhas 😈</p>
+
+    <div id="container">
+        <h2 id="question"></h2>
+
+        <div id="buttons">
+            <button id="yes" onclick="nextQuestion(true)">Sim</button>
+            <button id="no" onclick="nextQuestion(false)">Não</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "Já bebeste água nos últimos 3 minutos?",
+            "Estás a sorrir agora?",
+            "Gostas de gatinhos fofinhos, lindos e maravilhosos?",
+            "Aiiilooooo xoné, gostas de mim GOSTAS?",
+            "Tens saudades minhas?",
+            "Passarias bem sem mim na tua vida? :(",
+            "Se eu fosse chato, ainda gostavas de mim?",
+            "És a pessoa mais gostosona do mundo?",
+            "Aceitas que eu sou o teu tonto oficial?",
+            "Okay, pronta?"
+        ];
+
+        let index = 0;
+
+        const questionEl = document.getElementById("question");
+        const noBtn = document.getElementById("no");
+
+        function nextQuestion(answer) {
+            index++;
+
+            if (index < questions.length) {
+                questionEl.textContent = questions[index];
+            } else {
+                finalQuestion();
+            }
+        }
+
+        function finalQuestion() {
+            questionEl.innerHTML = "Queres ser a minha Valentine? ❤️";
+
+            // Fazer o botão "não" fugir
+            noBtn.onmouseover = () => {
+                noBtn.style.left = Math.random() * 80 + "%";
+                noBtn.style.top = Math.random() * 80 + "%";
+            };
+
+            // Quando clicar em "Sim"
+            document.getElementById("yes").onclick = () => {
+                document.body.innerHTML = `
+                    <h1>EU SABIA QUE IAS DIZER SIM ❤️😍</h1>
+                    <p>Amo-te sua xoné linda!</p>
+                    <img class="gif" src="https://media.tenor.com/4kFqCqCkCmMAAAAC/cat-love.gif">
+                    <img class="gif" src="https://media.tenor.com/2roX3uxz_4IAAAAC/cat-cute.gif">
+                    <img class="gif" src="https://media.tenor.com/1Z8x7BqXk0gAAAAC/cat-kiss.gif">
+                `;
+            };
+        }
+
+        // Mostrar a primeira pergunta
+        questionEl.textContent = questions[index];
+    </script>
+
+</body>
+</html>
